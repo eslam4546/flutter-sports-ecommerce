@@ -1,10 +1,10 @@
-// lib/features/main_navigation/screens/MainNavigationScreen.dart
 import 'package:flutter/material.dart';
 import '../../../core/theme/AppColors.dart';
+
 import '../../home/screens/HomeScreen.dart';
+import '../../shop/screens/ShopScreen.dart';
 import '../../profile/screens/ProfileScreen.dart';
 import '../../settings/screens/SettingsScreen.dart';
-import '../../shop/screens/ShopScreen.dart';
 
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({Key? key}) : super(key: key);
@@ -29,20 +29,18 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
       backgroundColor: AppColors.backgroundColor,
       body: PageView(
         controller: _pageController,
-        physics: const NeverScrollableScrollPhysics(),
-        children: [
-          const HomeScreen(),
-          const ShopScreen(),
-          const ProfileScreen(),
-          const SettingsScreen(),
+         children: const [
+          HomeScreen(),
+          ShopScreen(),
+          ProfileScreen(),
+          SettingsScreen(),
         ],
       ),
       bottomNavigationBar: _buildBottomNavigationBar(),
     );
   }
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-  ////////////////////////////////////////////////////////////////------------//////////////////////////////// widgets methods ////////////////////////////////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////// widgets methods ////////////////////////////////////////////////////////////////////////////////////////////////////////
 
   Widget _buildBottomNavigationBar() {
     return Container(
@@ -68,6 +66,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     );
   }
 
+  // --- بناء عنصر تنقل فردي داخلي ---
   Widget _buildNavItem(int index, IconData inactiveIcon, IconData activeIcon, String label) {
     final bool isActive = _currentIndex == index;
     return GestureDetector(
