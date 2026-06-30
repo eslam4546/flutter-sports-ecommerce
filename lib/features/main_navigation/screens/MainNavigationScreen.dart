@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sportshop/features/Auth/screens/LoginScreen.dart';
 import '../../../core/theme/AppColors.dart';
 
 import '../../home/screens/HomeScreen.dart';
@@ -30,6 +31,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
       body: PageView(
         controller: _pageController,
          children: const [
+          LoginScreen(),
           HomeScreen(),
           ShopScreen(),
           ProfileScreen(),
