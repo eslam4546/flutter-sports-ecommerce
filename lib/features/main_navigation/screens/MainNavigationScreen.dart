@@ -1,5 +1,5 @@
+// lib/features/main_navigation/screens/MainNavigationScreen.dart
 import 'package:flutter/material.dart';
-import 'package:sportshop/features/Auth/screens/LoginScreen.dart';
 import '../../../core/theme/AppColors.dart';
 
 import '../../home/screens/HomeScreen.dart';
@@ -30,12 +30,11 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
       backgroundColor: AppColors.backgroundColor,
       body: PageView(
         controller: _pageController,
-         children: const [
-          LoginScreen(),
-          HomeScreen(),
-          ShopScreen(),
-          ProfileScreen(),
-          SettingsScreen(),
+        children: const [
+          HomeScreen(),     // Index 0
+          ShopScreen(),     // Index 1
+          ProfileScreen(),  // Index 2
+          SettingsScreen(), // Index 3
         ],
       ),
       bottomNavigationBar: _buildBottomNavigationBar(),
@@ -44,6 +43,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////// widgets methods ////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+  //  بناء شريط التنقل السفلي
   Widget _buildBottomNavigationBar() {
     return Container(
       height: 70,
@@ -51,7 +51,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         color: AppColors.cardColor,
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey,
             blurRadius: 10,
           ),
         ],
@@ -68,18 +68,17 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     );
   }
 
-  // --- بناء عنصر تنقل فردي داخلي ---
   Widget _buildNavItem(int index, IconData inactiveIcon, IconData activeIcon, String label) {
     final bool isActive = _currentIndex == index;
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          _currentIndex = index;
-          _pageController.jumpToPage(index);
-        });
-      },
-      child: Container(
-        color: Colors.transparent,
+    return Expanded(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          setState(() {
+            _currentIndex = index;
+            _pageController.jumpToPage(index);
+          });
+        },
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

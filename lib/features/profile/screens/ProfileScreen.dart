@@ -80,7 +80,7 @@ class ProfileScreen extends StatelessWidget {
         const SizedBox(height: 16),
         // --- الاسم ---
         const Text(
-          'eslam hany ',
+          'eslam hany',
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,

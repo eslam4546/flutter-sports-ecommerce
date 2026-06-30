@@ -33,7 +33,7 @@ class SignupScreen extends StatelessWidget {
       height: 240,
       width: double.infinity,
       decoration: const BoxDecoration(
-        color: AppColors.primaryColor,
+        color: AppColors.backgroundColor,
       ),
       padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40.0),
       child: Column(
@@ -60,7 +60,7 @@ class SignupScreen extends StatelessWidget {
           Text(
             'Get started',
             style: TextStyle(
-              color: Colors.white.withOpacity(0.7),
+              color: Colors.black,
               fontSize: 16,
             ),
           ),
@@ -68,7 +68,7 @@ class SignupScreen extends StatelessWidget {
           const Text(
             'Create Account',
             style: TextStyle(
-              color: Colors.white,
+              color: Colors.black,
               fontSize: 28,
               fontWeight: FontWeight.bold,
               fontFamily: 'Georgia',

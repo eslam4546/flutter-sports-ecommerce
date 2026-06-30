@@ -1,5 +1,6 @@
 // lib/main.dart
 import 'package:flutter/material.dart';
+import 'package:sportshop/features/Auth/screens/LoginScreen.dart';
 import 'core/theme/AppColors.dart';
 import 'features/main_navigation/screens/MainNavigationScreen.dart';
 
@@ -23,7 +24,7 @@ class MyApp extends StatelessWidget {
       ),
 
 
-      home: const MainNavigationScreen(),
+      home: const LoginScreen(),
     );
   }
 }

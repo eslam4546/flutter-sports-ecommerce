@@ -1,17 +1,35 @@
-# sportshop
+# SportShop E-Commerce Application
 
-A new Flutter project.
+A professional and scalable mobile e-commerce application specializing in sports equipment and apparel. This project is built using the **Flutter** framework and **Dart** language, strictly following a clean, feature-first architectural pattern to ensure modularity, reusability, and efficient team collaboration.
 
-## Getting Started
+## 🛠️ Tech Stack & Concepts
+* **Framework:** Flutter 3.x
+* **Language:** Dart
+* **Architecture:** Feature-First / Layered UI Pattern
+* **Version Control:** Git (Feature-Branch Workflow)
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 📁 Project Structure
+```text
+lib/
+├── core/
+│   └── theme/
+│       └── AppColors.dart        # Global design system & unified color palette
+├── features/
+│   ├── Auth/
+│   │   └── screens/
+│   │       ├── LoginScreen.dart   # Classic split-UI Sign In screen
+│   │       └── SignupScreen.dart  # Form-driven Registration screen
+│   ├── home/
+│   │   └── screens/
+│   │       └── HomeScreen.dart    # Main dashboard with grid products & categories
+│   ├── shop/
+│   │   └── screens/
+│   │       └── ShopScreen.dart    # Vertical product catalog listing
+│   └── main_navigation/
+│       └── screens/
+│           └── MainNavigationScreen.dart # Navigation orchestrator utilizing PageView
+└── widgets/
+    ├── AppButtonAuth.dart         # Global custom primary button component
+    ├── App_text_filed.dart        # Automated smart text input field component
+    └── CustomCheckboxWidget.dart  # Custom stateful checkbox for Terms & Conditions
+    └── CustomCheckboxWidget.dart  # Custom stateful checkbox for Terms & Conditions

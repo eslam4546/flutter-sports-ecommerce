@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sportshop/features/home/screens/HomeScreen.dart';
 import '../../../core/theme/AppColors.dart';
 import '../../../widgets/AppBottomScreens.dart';
 import '../../../widgets/AppTextFiled.dart';
@@ -27,49 +28,33 @@ class LoginScreen extends StatelessWidget {
   // --- بناء القسم العلوي الملون ---
   Widget _buildTopHeader(BuildContext context) {
     return Container(
-      height: 240,
+      height: 400,
       width: double.infinity,
       decoration: const BoxDecoration(
-        color: AppColors.primaryColor,
+        color: AppColors.backgroundColor,
       ),
       padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40.0),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          // زر العودة أو الصفحة الرئيسية
-          Container(
-            width: 50,
-            height: 50,
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.12),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: IconButton(
-              icon: const Icon(Icons.home_outlined, color: Colors.white, size: 28),
-              onPressed: () {
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (context) => const MainNavigationScreen()),
-                );
-              },
-            ),
-          ),
           const Spacer(),
-          Text(
-            'Welcome back',
-            style: TextStyle(
-              color: Colors.white.withOpacity(0.7),
-              fontSize: 16,
-            ),
-          ),
-          const SizedBox(height: 8),
           const Text(
-            'Sport Shop Login',
+            'Sport Shop',
             style: TextStyle(
-              color: Colors.white,
+              color: Colors.black,
               fontSize: 28,
               fontWeight: FontWeight.bold,
               fontFamily: 'Georgia',
+            ),
+          ),
+
+          const SizedBox(height: 8),
+          Text(
+            'Welcome back! Please login.',
+            style: TextStyle(
+
+              color: Colors.black,
+              fontSize: 16,
             ),
           ),
         ],
@@ -77,17 +62,14 @@ class LoginScreen extends StatelessWidget {
     );
   }
 
-  // --- بناء نموذج تسجيل الدخول السفلي ---
   Widget _buildLoginForm(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0),
       child: Column(
         children: [
           const SizedBox(height: 40),
-          _buildInputLabel('Email address'),
           const App_text_filed(icon: Icons.email_outlined, hint: "student@flutter.dev"),
           const SizedBox(height: 16),
-          _buildInputLabel('Password'),
           const App_text_filed(icon: Icons.lock_outline, hint: "••••••••••••"),
           const SizedBox(height: 12),
           Align(
@@ -102,47 +84,27 @@ class LoginScreen extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           AppButtonAuth(
-            text: 'Login',
+            text: 'LOGIN',
             onTap: () {
-              Navigator.pushReplacement(
+              Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const MainNavigationScreen()),
               );
             },
           ),
-          const SizedBox(height: 24),
-          TextButton(
-            onPressed: () {
+          const SizedBox(height: 15),
+          AppButtonAuth(
+            text: 'Sign Up',
+            onTap: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const SignupScreen()),
               );
             },
-            child: const Text(
-              "Don't have an account? Sign Up",
-              style: TextStyle(color: AppColors.textDark, fontWeight: FontWeight.w600),
-            ),
           ),
+
           const SizedBox(height: 40),
         ],
-      ),
-    );
-  }
-
-  // --- دالة مساعدة لبناء عناوين الحقول لمنع التكرار ---
-  Widget _buildInputLabel(String label) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8.0),
-      child: Align(
-        alignment: Alignment.centerLeft,
-        child: Text(
-          label,
-          style: const TextStyle(
-            color: AppColors.textDark,
-            fontWeight: FontWeight.bold,
-            fontSize: 14,
-          ),
-        ),
       ),
     );
   }
